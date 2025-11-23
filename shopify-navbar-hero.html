@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<!-- Tailwind CSS CDN (for testing - replace with your theme's Tailwind in Shopify) -->
+	<script src="https://cdn.tailwindcss.com"></script>
+
+	<!-- Google Fonts -->
+	<link
+		href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;400;700&family=Lora:wght@400;700&family=Open+Sans:wght@400;700&display=swap"
+		rel="stylesheet">
+
+	<!-- Tailwind custom colors configuration -->
+	<script>
+		tailwind.config = {
+			theme: {
+				extend: {
+					colors: {
+						'gold-600': '#D4AF37',
+						'gold-700': '#C5A028',
+						'gold-800': '#B8860B',
+						'gold-900': '#9B7A0A',
+					}
+				}
+			}
+		}
+	</script>
+</head>
+
+<body>
+
+	<!-- Navbar and Hero Section - Ready for Shopify -->
+	<!-- This section contains all necessary inline and scoped styles -->
+
+	<style>
+		/* Hero section styles */
+		.hero {
+			overflow: hidden;
+			padding-top: 1rem;
+			width: 100%;
+			background-image: url('images/bg-leon.jpg'), url('images/bg-hero.jpg');
+			background-repeat: no-repeat, no-repeat;
+			background-position: top right, center;
+			background-size: auto, cover;
+			background-attachment: fixed, scroll;
+		}
+
+		@media (min-width: 1024px) {
+			.hero {
+				padding-bottom: 3rem;
+				background-position: top right, center;
+				background-size: auto, cover;
+			}
+		}
+
+		@media (max-width:1024px) {
+			.hero {
+				background-image: url('images/bg-hero.jpg');
+			}
+		}
+
+		.menu.uk-active {
+			box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+			background: white;
+		}
+
+		@media(min-width:768px) {
+			.logo {
+				opacity: 0;
+			}
+		}
+
+		.hero-title {
+			text-shadow: 1px 1px 0.5px #c1272d;
+		}
+
+		.gold-outline {
+			text-shadow: 1px 1px 0.5px #CC9901;
+		}
+
+		/* CTA Button styles */
+		.cta-button-n {
+			font-family: 'Oswald', sans-serif;
+			font-size: 24px;
+			font-weight: 800;
+			color: #333;
+			text-align: center;
+			text-transform: uppercase;
+			background-color: #006400;
+			position: relative;
+			display: block;
+			-webkit-box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12), 0 3px 1px -2px rgba(0, 0, 0, 0.2);
+			box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12), 0 3px 1px -2px rgba(0, 0, 0, 0.2);
+			background-image: -webkit-gradient(linear, left top, left bottom, from(#f6dda1), to(#f0c14b));
+			background-image: -o-linear-gradient(top, #f6dda1, #f0c14b);
+			background-image: linear-gradient(180deg, #f6dda1, #f0c14b);
+			border: 1px solid #fff;
+			border-color: #a88734 #9c7e31 #846a29;
+			border-radius: 0.3rem;
+			text-shadow: 1px 1px 0px #F9FFAC;
+		}
+
+		.cta-button-n:link,
+		.cta-button-n:visited,
+		.cta-button-n:hover,
+		.cta-button-n:active {
+			color: #333;
+			text-decoration: none;
+		}
+
+		.cta-button-n:before {
+			content: " ";
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			opacity: 0;
+			border-radius: 99px;
+			-webkit-transition: opacity .4s;
+			-o-transition: opacity .4s;
+			transition: opacity .4s;
+			z-index: -1;
+			background-image: -webkit-gradient(linear, left top, left bottom, from(#ffdf28), to(#ffca11));
+			background-image: -o-linear-gradient(top, #ffdf28, #ffca11);
+			background-image: linear-gradient(180deg, #ffdf28, #ffca11);
+		}
+
+		.cta-button-n:hover:before {
+			opacity: 1;
+		}
+
+		.cta-button-n .arr {
+			display: inline-block;
+			-webkit-transform: translate(0, -2px);
+			-ms-transform: translate(0, -2px);
+			transform: translate(0, -2px);
+		}
+
+		.cta-box:hover .cta-button-n:before {
+			opacity: 1;
+			-webkit-transition: opacity .4s;
+			-o-transition: opacity .4s;
+			transition: opacity .4s;
+		}
+
+		@media (min-width: 768px) {
+			.cta-button-n {
+				font-size: 18px;
+			}
+		}
+
+		@media (min-width: 1024px) {
+			.cta-button-n {
+				font-size: 26px;
+			}
+		}
+	</style>
+
+	<section class="hero">
+		<!--Menu-bar-->
+		<div class="menu sm:mb-12 relative z-40 bupy-3 hiddenbu lg:block"
+			uk-sticky="start: 200; animation: uk-animation-slide-top">
+			<div class="grid grid-flow-col items-center justify-stretch px-6">
+				<!-- Logo -->
+				<div class="logo w-32 sm:w-40 justify-self-start" style="opacity:0;">
+					<img src="images/logo.png" alt="Logo">
+				</div>
+				<!-- Menu Items -->
+				<div id="menu-items" class="justify-self-start hidden lg:flex items-center space-x-4 text-base">
+					<a class="border border-gold-800 rounded-full text-gold-800 px-4 py-1 hover:text-gold-800 hover:no-underline"
+						href="#benefits" uk-scroll="offset: 80">Benefits</a>
+					<a class="border border-gold-800 rounded-full text-gold-800 px-4 py-1 hover:text-gold-800 hover:no-underline"
+						href="#ingredients" uk-scroll="offset: 80">Details</a>
+					<a class="border border-gold-800 rounded-full text-gold-800 px-4 py-1 hover:text-gold-800 hover:no-underline"
+						href="#why-buy" uk-scroll="offset: 80">Why Buy from us</a>
+					<div class="bg-red-600 rounded-full text-white px-4 py-1">Contact Us Anytime: <strong>(305)
+							209-0853</strong></div>
+				</div>
+				<!-- Social Media Icons -->
+				<div class="justify-self-start justify-between social-media hidden lg:flex items-center space-x-3">
+					<a href="https://www.tiktok.com/@robertwblove?lang=en" target="_blank"><img src="images/tik.svg"
+							class="w-6" alt="TikTok"></a>
+					<a href="https://www.instagram.com/robertwblove/?hl=en" target="_blank"><img src="images/insta.svg"
+							class="w-6" alt="Instagram"></a>
+					<a href="https://www.facebook.com/RobertWBLove/"><img src="images/icon-face.svg"
+							class="w-8 mx-auto relative -left-2" alt="facebook"></a>
+				</div>
+			</div>
+		</div>
+		<!--/Menu-bar-->
+		<div
+			class="lg:max-w-7xl max-w-2xl relative lg:flex items-center justify-center mx-auto xl:mx-auto lg:ml-6 px-2 text-pretty mt-6 lg:mt-0">
+			<div class="lg:w-3/4 w-full mx-auto">
+				<div class="w-fit mx-auto lg:mx-0 flex items-center text-[#c1272d] font-bold mb-2 lg:-mb-1 lg:pl-1">
+					<img src="images/logo.png" class="max-w-40 mx-auto lg:mx-0">'s
+				</div>
+				<h1
+					class="hero-title oswald text-[2.8rem] sm:text-5xl lg:text-[4rem] xl:text-[5.6rem] font-black tracking-tighter bg-red-700 text-transparent bg-clip-text uppercase leading-none lg:text-left text-center">
+					World’s Famous <br class=" ">Brain-Boosting <br class="">Formula Helps YOU</h1>
+				<p
+					class="mx-auto lg:mx-0 xl:text-2xl text-xl italic mt-6 lg:text-left text-center max-w-full md:max-w-[520px] xl:max-w-full">
+					Boost mental clarity, memory retention, and focused energy instantly with the world’s leading
+					<strong>brain-boosting</strong> solution.
+				</p>
+
+				<!--BenefitsMobile-->
+				<div class="flex flex flex-wrap items-center justify-center lg:hidden w-fit mx-auto sm:mb-0 mb-6">
+					<!--bottle-sm-->
+					<div class="lg:w-1/2"><img src="images/bottle.png" class="w-64 mx-auto  my-6 relative"></div>
+					<div class="sm:max-w-fit space-y-4 relative  mx-aut0">
+						<div
+							class="flex items-center px-2 py-2 space-x-2 bg-gradient-to-b from-gold-600 to-gold-800 rounded-md shadow-md border border-gold-900">
+							<img src="images/moon.svg" class="w-8 mx-auto">
+							<div class="h-6 w-px bg-white mx-auto"></div>
+							<div class="text-sm leading-4 text-white leading-2 font-bold">Get a Good Night’s Sleep</div>
+						</div>
+						<div
+							class="flex items-center px-2 py-2 space-x-2 bg-gradient-to-b from-gold-600 to-gold-800 rounded-md shadow-md border border-gold-900">
+							<img src="images/development.svg" class="w-8 mx-auto">
+							<div class="h-6 w-px bg-white mx-auto"></div>
+							<div class="text-sm leading-4 text-white font-bold">Improve Focus &amp; Memory</div>
+						</div>
+						<div
+							class="flex items-center px-2 py-2 space-x-2 bg-gradient-to-b from-gold-600 to-gold-800 rounded-md shadow-md border border-gold-900">
+							<img src="images/alzheimer.svg" class="w-8 mx-auto ml-0 mr-0">
+							<div class="h-6 w-px bg-white mx-auto"></div>
+							<div class="text-sm leading-4 text-white font-bold">Support your Immune System</div>
+						</div>
+					</div>
+				</div>
+				<!--/BenefitsMobile-->
+				<!--Benefitsdesk-->
+				<div class="xl:max-w-fit max-w-lg xl:ml-0 lg:ml-0 mx-auto">
+					<div class="lg:flex hidden items-center space-x-3 mt-6 justify-center">
+						<div
+							class="flex items-center px-2 py-2 space-x-2 bg-gradient-to-b from-gold-600 to-gold-800 rounded-md shadow-md border border-gold-900">
+							<img src="images/moon.svg" class="w-8 mx-auto">
+							<div class="h-6 w-px bg-white"></div>
+							<div class="text-sm leading-4 text-white leading-2 font-bold">Get a Good <br
+									class="xl:hidden">Night’s Sleep</div>
+						</div>
+						<div
+							class="flex items-center px-2 py-2 space-x-2 bg-gradient-to-b from-gold-600 to-gold-800 rounded-md shadow-md border border-gold-900">
+							<img src="images/development.svg" class="w-8 mx-auto">
+							<div class="h-6 w-px bg-white"></div>
+							<div class="text-sm leading-4 text-white font-bold">Improve Focus <br
+									class="xl:hidden">&amp;
+								Memory</div>
+						</div>
+						<div
+							class="flex items-center px-2 py-2 space-x-2 bg-gradient-to-b from-gold-600 to-gold-800 rounded-md shadow-md border border-gold-900">
+							<img src="images/alzheimer.svg" class="w-8 mx-auto">
+							<div class="h-6 w-px bg-white"></div>
+							<div class="text-sm leading-4 text-white font-bold">Support Your <br
+									class="xl:hidden">Immune
+								System</div>
+						</div>
+					</div>
+					<div class="xl:w-fit mx-auto flex flex-wrap items-center sm:gap-4 gap-2 lg:mt-6 justify-center">
+						<img src="images/tp.svg" class="sm:w-20 w-16">
+						<img src="images/gmp-1.svg" class="sm:w-20 w-16">
+						<img src="images/gf.svg" class="sm:w-20 w-16">
+						<img src="images/vegan.svg" class="sm:w-20 w-16">
+						<img src="images/usa.svg" class="sm:w-20 w-16">
+					</div>
+				</div>
+				<!--Benefitsdesk-->
+			</div>
+			<!--bottle-large-->
+			<div class="w-1/2 lg:inline hidden">
+				<img src="images/bottle.png"
+					class="relative -left-[11rem] xl:-left-24 z-0 lg:mt-0 mt-12 scale-75 lg:scale-90 xl:scale-95">
+			</div>
+		</div>
+	</section>
+
+</body>
+
+</html>
