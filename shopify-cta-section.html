@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Tailwind CSS CDN (for testing - replace with your theme's Tailwind in Shopify) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;400;700&family=Lora:wght@400;700&family=Open+Sans:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+    <!-- Tailwind custom colors configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gold-50': '#FFFDF0',
+                        'gold-600': '#D4AF37',
+                        'gold-700': '#C5A028',
+                        'gold-800': '#B8860B',
+                        'gold-900': '#9B7A0A',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- CTA/Purchase Section - Ready for Shopify -->
+    <!-- This section contains all necessary inline and scoped styles -->
+
+    <style>
+        /* Global Styles needed */
+        body {
+            font-family: "Open Sans", sans-serif;
+        }
+
+        .oswald {
+            font-family: 'Oswald', sans-serif;
+        }
+
+        .lora {
+            font-family: 'Lora', serif;
+        }
+
+        .rfx {
+            text-shadow: 0 1px 0 #ad2626, 0 0.02em 0 #7b1414, 0 0.03em 0 #771a1a, 0 0.06em 1px rgba(0, 0, 0, .1), 0 0 0.05em rgba(0, 0, 0, .1), 0 1px 3px rgba(0, 0, 0, .3), 0 0.03em 0.05em rgba(0, 0, 0, .2), 0 0.05em 0.1em rgba(0, 0, 0, .25), 0 0.1em 0.1em rgba(0, 0, 0, .2), 0 0.2em 0.2em rgba(0, 0, 0, .15);
+        }
+
+        /* CTA Button Styles */
+        .cta-button-n {
+            font-family: 'Oswald', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            color: #333;
+            text-align: center;
+            text-transform: uppercase;
+            background-color: #006400;
+            position: relative;
+            display: block;
+            -webkit-box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12), 0 3px 1px -2px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12), 0 3px 1px -2px rgba(0, 0, 0, 0.2);
+            background-image: -webkit-gradient(linear, left top, left bottom, from(#f6dda1), to(#f0c14b));
+            background-image: -o-linear-gradient(top, #f6dda1, #f0c14b);
+            background-image: linear-gradient(180deg, #f6dda1, #f0c14b);
+            border: 1px solid #fff;
+            border-color: #a88734 #9c7e31 #846a29;
+            border-radius: 0.3rem;
+            text-shadow: 1px 1px 0px #F9FFAC;
+        }
+
+        .cta-button-n:link,
+        .cta-button-n:visited,
+        .cta-button-n:hover,
+        .cta-button-n:active {
+            color: #333;
+            text-decoration: none;
+        }
+
+        .cta-button-n:before {
+            content: " ";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            border-radius: 99px;
+            -webkit-transition: opacity .4s;
+            -o-transition: opacity .4s;
+            transition: opacity .4s;
+            z-index: -1;
+            background-image: -webkit-gradient(linear, left top, left bottom, from(#ffdf28), to(#ffca11));
+            background-image: -o-linear-gradient(top, #ffdf28, #ffca11);
+            background-image: linear-gradient(180deg, #ffdf28, #ffca11);
+        }
+
+        .cta-button-n:hover:before {
+            opacity: 1;
+        }
+
+        .cta-button-n .arr {
+            display: inline-block;
+            -webkit-transform: translate(0, -2px);
+            -ms-transform: translate(0, -2px);
+            transform: translate(0, -2px);
+        }
+
+        @media (min-width: 768px) {
+            .cta-button-n {
+                font-size: 22px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .cta-button-n {
+                font-size: 26px;
+            }
+        }
+    </style>
+
+    <section class="sm:py-12 py-6 text-pretty">
+        <div class="max-w-4xl mx-auto px-4 relative">
+            <!-- SMALL CTA -->
+            <!--Button-->
+            <div class="max-w-xl mx-auto py-3 mt-2">
+                <a href="#snippet-section" style="text-decoration: none;">
+                    <button
+                        style="background: linear-gradient(to right, #FF8300, #FF2700); color:#ffffff; text-shadow: none;"
+                        class="cta-button-n flex justify-center items-center py-4 w-full" type="button">
+                        <div class=" text-2xl sm:text-4xl">Buy Now - Save up to 50%</div>
+                    </button>
+                </a>
+            </div>
+            <div class="flex justify-center"><img src="images/credit-card-icons.png" class="max-w-80"></div>
+            <div class="text-sm text-center">Try Risk-Free with my 180-Day "Better Brain" Guarantee.</div>
+            <!-- /SMALL CTA -->
+        </div>
+    </section>
+
+    <section
+        class="cta sm:py-12 py-6 bg-gradient-to-br from-red-600 to-red-800 bg-right bg-no-repeat bg-cover bg-fixed relative">
+        <div class="absolute left-0 top-0 w-full h-full bg-gradient-to-br from-red-800 to-red-600 opacity-50"></div>
+        <div
+            class="relative sm:text-5xl text-3xl text-center uppercase oswald font-black text-white rfx sm:py-8 pb-8 tracking-tight">
+            <span class=""><span class="text-2xl sm:text-3xl block lora italic capitalize">On this page only:</span>Save
+                up to 50% Today!</span></div>
+
+        <!-- Note: The full purchase boxes section with pricing would go here -->
+        <!-- This is a placeholder - you would need to add the complete CTA boxes HTML from your index.html -->
+        <!-- The section is quite large (lines 1696-1858 in index.html) and includes product selection boxes -->
+
+        <div class="text-center text-white py-12">
+            <p class="text-2xl mb-4">This section would contain your Shopify product selection/pricing boxes</p>
+            <p class="text-lg">You can integrate this with Shopify's product forms and cart functionality</p>
+        </div>
+    </section>
+
+</body>
+
+</html>

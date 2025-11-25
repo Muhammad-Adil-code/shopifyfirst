@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Tailwind CSS CDN (for testing - replace with your theme's Tailwind in Shopify) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;400;700&family=Lora:wght@400;700&family=Open+Sans:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+    <!-- Tailwind custom colors configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gold-50': '#FFFDF0',
+                        'gold-100': '#FEF9E7',
+                        'gold-600': '#D4AF37',
+                        'gold-700': '#C5A028',
+                        'gold-800': '#B8860B',
+                        'gold-900': '#9B7A0A',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- Pricing + CTA Sections - Ready for Shopify -->
+    <!-- This section contains all necessary inline and scoped styles -->
+
+    <style>
+        /* Global Styles needed */
+        body {
+            font-family: "Open Sans", sans-serif;
+        }
+
+        .oswald {
+            font-family: 'Oswald', sans-serif;
+        }
+
+        .lora {
+            font-family: 'Lora', serif;
+        }
+
+        .rfx {
+            text-shadow: 0 1px 0 #ad2626, 0 0.02em 0 #7b1414, 0 0.03em 0 #771a1a, 0 0.06em 1px rgba(0, 0, 0, .1), 0 0 0.05em rgba(0, 0, 0, .1), 0 1px 3px rgba(0, 0, 0, .3), 0 0.03em 0.05em rgba(0, 0, 0, .2), 0 0.05em 0.1em rgba(0, 0, 0, .25), 0 0.1em 0.1em rgba(0, 0, 0, .2), 0 0.2em 0.2em rgba(0, 0, 0, .15);
+        }
+
+        .r {
+            font-size: 56%;
+        }
+
+        .strike {
+            position: relative;
+        }
+
+        .strike::after {
+            content: "";
+            position: absolute;
+            transform: rotate(6deg);
+            left: -4%;
+            bottom: 40%;
+            width: 108%;
+            border-bottom: 2px solid rgba(174, 0, 0, 1.00);
+        }
+
+        .text-shadow-white {
+            text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.6);
+        }
+
+        .text-shadow-dark {
+            text-shadow: 0 -3px 3px rgba(0, 0, 0, 0.15);
+        }
+
+        /* CTA Button Styles */
+        .cta-button-n {
+            font-family: 'Oswald', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            color: #333;
+            text-align: center;
+            text-transform: uppercase;
+            background-color: #006400;
+            position: relative;
+            display: block;
+            -webkit-box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12), 0 3px 1px -2px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12), 0 3px 1px -2px rgba(0, 0, 0, 0.2);
+            background-image: -webkit-gradient(linear, left top, left bottom, from(#f6dda1), to(#f0c14b));
+            background-image: -o-linear-gradient(top, #f6dda1, #f0c14b);
+            background-image: linear-gradient(180deg, #f6dda1, #f0c14b);
+            border: 1px solid #fff;
+            border-color: #a88734 #9c7e31 #846a29;
+            border-radius: 0.3rem;
+            text-shadow: 1px 1px 0px #F9FFAC;
+        }
+
+        .cta-button-n:link,
+        .cta-button-n:visited,
+        .cta-button-n:hover,
+        .cta-button-n:active {
+            color: #333;
+            text-decoration: none;
+        }
+
+        .cta-button-n:before {
+            content: " ";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            border-radius: 99px;
+            -webkit-transition: opacity .4s;
+            -o-transition: opacity .4s;
+            transition: opacity .4s;
+            z-index: -1;
+            background-image: -webkit-gradient(linear, left top, left bottom, from(#ffdf28), to(#ffca11));
+            background-image: -o-linear-gradient(top, #ffdf28, #ffca11);
+            background-image: linear-gradient(180deg, #ffdf28, #ffca11);
+        }
+
+        .cta-button-n:hover:before {
+            opacity: 1;
+        }
+
+        .cta-button-n .arr {
+            display: inline-block;
+            -webkit-transform: translate(0, -2px);
+            -ms-transform: translate(0, -2px);
+            transform: translate(0, -2px);
+        }
+
+        .cta-box:hover .cta-button-n:before {
+            opacity: 1;
+            -webkit-transition: opacity .4s;
+            -o-transition: opacity .4s;
+            transition: opacity .4s;
+        }
+
+        @media (min-width: 768px) {
+            .cta-button-n {
+                font-size: 22px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .cta-button-n {
+                font-size: 26px;
+            }
+        }
+    </style>
+
+    <section class="sm:py-12 py-6 text-pretty">
+        <div class="lg:max-w-6xl max-w-xl mx-auto px-4 relative">
+            <h3 class="text-center italic lora text-2xl mb-2">That's why, right here, right now, you can…</h3>
+            <h2 class="sm:text-5xl text-4xl oswald font-black tracking-tight uppercase text-center text-neutral-900">
+                <strong class="text-gold-700">Get ROAR Lion's Mane</strong> For Less Than 97 cents/Day </h2>
+            <div class="lg:flex flex-row items-center sm:mt-12 mt-6 lg:-left-16 relative">
+                <div class="lg:w-1/2">
+                    <img src="images/4-bottles.jpg" class="lg:w-full w-96 mx-auto">
+                </div>
+                <div class="lg:w-2/3 lg:pl-8">
+                    <p>Typically, each bottle costs <strong>$59</strong>. So without this limited-time promotion, you'd
+                        normally pay <strong>$354</strong> for 6 bottles.</p>
+
+                    <p>But when you act now (and there's no telling how long this promotion will last), you'll get one
+                        bottle for just <strong>$29</strong> when you grab the 6-bottle deal.</p>
+
+                    <p>Best of all…</p>
+
+                    <p>The more you stock up,<strong> the bigger your savings.</strong>.</p>
+
+                    <p>So instead of paying the normal rate of <strong>$59</strong>, when you claim our best deal now,
+                        you get 6 bottles for just <strong>$29</strong> each.</p>
+
+                    <p>That's a 6-month worth of supply for less than <strong>$0.97/day</strong></p>
+
+                    <p>And by now, you probably know…</p>
+
+                    <p>Since this offer is such an amazing steal… and since we can only produce a limited number of
+                        bottles at any given time (because we value quality over everything)...</p>
+                    <p>There's always a risk of running out of stock, and you'll miss out <br>on this deal if you don't
+                        take advantage.</p>
+                </div>
+            </div>
+            <div class="sm:text-center sm:mt-12 mt-6">
+                <p class=" text-2xl italic text-center"><strong>So claim your discounted bottles today!</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <section
+        class="cta sm:py-12 py-6 bg-gradient-to-br from-red-600 to-red-800 bg-right bg-no-repeat bg-fixed relative">
+        <div class="absolute left-0 top-0 w-full h-full bg-gradient-to-br from-red-800 to-red-600 opacity-50"></div>
+        <div
+            class="relative sm:text-5xl text-3xl text-center uppercase oswald font-black text-white rfx sm:py-8 pb-8 tracking-tight">
+            <span class=""><span class="text-xl sm:text-3xl text-2xl block lora italic capitalize">On this page
+                    only:</span>Save up to 50% Today!</span></div>
+        <!-- Purchase Boxes -->
+
+        <div id="snippet-section" style="padding-top:2%; width:90%; margin-left: auto; margin-right:auto;"
+            class="cta-boxes relative z-10 px-4 sm:px-0">
+            <!-- 6 Bottles Box -->
+            <div class="cta-box pack6 new6pack">
+                <div style="background-color: #C93331;"
+                    class="bottle-title glisten glisten-pb pb-2 bottle-title-alt text-center">
+                    <div
+                        class="bg-gold-700 py-0.5 fira font-bold text-sm uppercase text-shadow-dark text-center rounded-t-md text-white">
+                        Most Popular</div>
+                    <h3 class="text-white rfx">6 Bottles</h3>
+                    <p class="text-red-600">6-Month Supply</p>
+                </div>
+                <div class="flex flex-col items-center justify-center px-3 md:px-0">
+                    <div class="bottle-image px-6 sm:px-4">
+                        <img style="position: absolute; bottom: -0.5rem; right: 0; width: 9rem;"
+                            src="images/guarantee-badge-2.png" class="absolute -bottom-2 right-0 w-36">
+                        <!-- Savings Badge -->
+                        <div class="drop-shadow-xl w-24 h-24 absolute right-2/3 bottom-8 rotate-[-5deg]">
+                            <img src="images/badge-save.svg" class="w-full drop-shadow-xl">
+                            <div
+                                class="absolute inset-0 flex justify-center flex-col items-center text-center font-bold text-white rfx -top-2">
+                                <span
+                                    class="text-2xl leading-none relative -bottom-1.5 source italic tracking-tight text-script font-bold lora">Save</span>
+                                <span class="text-3xl leading-none italic lora tracking-tighter" id="savings">50%</span>
+                            </div>
+                        </div>
+                        <img src="images/6-packhq.png" class="w-full">
+                        <!-- ebooks image -->
+                    </div>
+                    <div class="price-details w-full">
+                        <div class="flex items-center justify-center">
+                            <h4 class="price font-sans">
+                                <span style="font-family: 'Open Sans';"
+                                    class="text-gray-400 text-4xl tracking-tighter strike mr-2"><sup
+                                        class="r">$</sup>59</span>
+                            </h4>
+                            <h4 class="price">
+                                <span style="font-family: 'Open Sans'; color: #C93331;"
+                                    class="text-7xl tracking-tighter text-shadow-white"><sup class="r">$</sup><span
+                                        class="option6-price">29</span></span><span
+                                    class="pb text-red-300">per<br>bottle</span>
+                            </h4>
+                        </div>
+                    </div>
+                </div>
+                <div style="padding-bottom: 2%; color: #898D8D;" class="flex items-center justify-center">
+                    <span class="material-icons-outlined text-3xl text-stone-600 mr-1">local_shipping</span>
+                    <div class="freeship text-stone-600 text-base font-bold">+FREE Shipping</div>
+                </div>
+                <div class="button-wrap ctr">
+                    <a style="background: linear-gradient(to right, #FF8300, #FF2700); color:#ffffff; text-shadow: none;"
+                        class="cta-button-n flex justify-between items-center mx-4 my-4 bg-red-600 hover:bg-red-700 text-white rounded-lg px-4 py-2"
+                        href="https://roarlionsmane.samcart.com/products/roar-lions-mane-6-bottles?utm_source=&utm_medium=&utm_campaign=">
+                        <img src="images/opencart.svg" class="hidden w-6 mx-2">
+                        <span class="flex-grow text-center relative">Try it Now - Risk Free</span>
+                    </a>
+                </div>
+                <h5 style="padding-top:3%" class="total text-center lato font-semibold text-red-300">TOTAL: $174</h5>
+                <div class="mt-2 bg-neutral-50 border-t border-gray-200">
+                    <img src="images/credit-card-icons.png" class="relative -bottom-1">
+                </div>
+            </div>
+
+            <!-- 2 Bottle Box -->
+            <div class="cta-box pack1 new1pack">
+                <div style="background-color: #C93331;" class="bottle-title py-2 text-center">
+                    <h3 class="text-white rfx">2 Bottle</h3>
+                    <p class="text-red-800">2-Month Supply</p>
+                </div>
+                <div class="flex flex-col items-center justify-center px-3 md:px-0">
+                    <div class="bottle-image px-6 sm:px-4">
+                        <img style="position: absolute; bottom: -0.5rem; right: 0; width: 9rem;"
+                            src="images/guarantee-badge-2.png" class="absolute -bottom-2 right-0 w-36">
+                        <img src="images/2-packhq.png" class="w-full">
+                    </div>
+                    <div class="price-details w-full">
+                        <div class="flex items-center justify-center">
+
+                            <h4 class="price">
+                                <span style="font-family: 'Open Sans'; color: #C93331;"
+                                    class="text-6xl tracking-tighter"><sup class="r">$</sup><span
+                                        class="option3-price">59</span></span><span
+                                    class="pb text-red-300">per<br>bottle</span>
+                            </h4>
+                        </div>
+                    </div>
+                </div>
+                <p style="padding-bottom: 3%; padding-top: 1%;" class="freeship mb-0 text-red-200">+$10 shipping</p>
+                <div class="button-wrap w-full ctr">
+                    <a style="background: linear-gradient(to right, #FF8300, #FF2700); color:#ffffff; text-shadow: none;"
+                        class="cta-button-n flex justify-between items-center mx-4 my-4 bg-red-600 hover:bg-red-700 text-white rounded-lg px-4 py-2"
+                        href="https://roarlionsmane.samcart.com/products/roar-lions-mane-2-bottles-starter-february?utm_source=&utm_medium=&utm_campaign=">
+                        <img src="images/opencart.svg" class="hidden w-6 mx-2">
+                        <span class="flex-grow text-center relative">Try it Now - Risk Free</span>
+                    </a>
+                </div>
+                <h5 style="padding-top:3%" class="total text-center lato font-semibold text-red-300">TOTAL: $128</h5>
+                <div class="mt-2 bg-neutral-50 border-t border-gray-200">
+                    <img src="images/credit-card-icons.png" class="relative -bottom-1">
+                </div>
+            </div>
+
+            <!-- 3 Bottles Box -->
+            <div class="cta-box pack3 new3pack">
+                <div style="background-color: #C93331;" class="bottle-title py-2 text-center">
+                    <h3 class="text-white rfx">3 Bottles</h3>
+                    <p class="text-red-800">3-Month Supply</p>
+                </div>
+                <div class="flex flex-col items-center justify-center px-3 md:px-0">
+                    <div class="bottle-image px-6 sm:px-4">
+                        <img style="position: absolute; bottom: -0.5rem; right: 0; width: 9rem;"
+                            src="images/guarantee-badge-2.png" class="absolute -bottom-2 right-0 w-36">
+                        <img src="images/3-packhq.png" class="w-full">
+                        <!-- ebooks image -->
+
+                    </div>
+                    <div class="price-details w-full">
+                        <div class="flex items-center justify-center">
+                            <h4 class="price">
+                                <span style="font-family: 'Open Sans';"
+                                    class="text-gray-400 text-4xl tracking-tighter strike mr-2"><sup
+                                        class="r">$</sup>59</span>
+                            </h4>
+                            <h4 class="price">
+                                <span style="font-family: 'Open Sans'; color: #C93331;"
+                                    class="text-6xl tracking-tighter"><sup class="r">$</sup><span
+                                        class="option3-price">49</span></span><span
+                                    class="pb text-red-300">per<br>bottle</span>
+                            </h4>
+                        </div>
+                    </div>
+                </div>
+                <div style="padding-bottom: 2%; color: #898D8D;" class="flex items-center justify-center">
+                    <span class="material-icons-outlined text-3xl text-stone-600 mr-1">local_shipping</span>
+                    <div class="freeship text-stone-600 text-base font-bold">+FREE Shipping</div>
+                </div>
+                <div class="button-wrap ctr">
+                    <a style="background: linear-gradient(to right, #FF8300, #FF2700); color:#ffffff; text-shadow: none;"
+                        class="cta-button-n flex justify-between items-center mx-4 my-4 bg-red-600 hover:bg-red-700 text-white rounded-lg px-4 py-2"
+                        href="https://roarlionsmane.samcart.com/products/roar-lions-mane-3-bottles?utm_source=&utm_medium=&utm_campaign=">
+                        <img src="images/opencart.svg" class="hidden w-6 mx-2">
+                        <span class="flex-grow text-center relative">Try it Now - Risk Free</span>
+                    </a>
+                </div>
+                <h5 style="padding-top:3%" class="total text-center lato font-semibold text-red-300">TOTAL: $147</h5>
+                <div class="mt-2 bg-neutral-50 border-t border-gray-200">
+                    <img src="images/credit-card-icons.png" class="relative -bottom-1">
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+
+</html>

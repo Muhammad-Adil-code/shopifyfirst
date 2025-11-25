@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Tailwind CSS CDN (for testing - replace with your theme's Tailwind in Shopify) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;400;700&family=Lora:wght@400;700&family=Open+Sans:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+    <!-- Tailwind custom colors configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gold-50': '#FFFDF0',
+                        'gold-600': '#D4AF37',
+                        'gold-700': '#C5A028',
+                        'gold-800': '#B8860B',
+                        'gold-900': '#9B7A0A',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- How to Use Section - Ready for Shopify -->
+    <!-- This section contains all necessary inline and scoped styles -->
+
+    <style>
+        /* Global Styles needed */
+        body {
+            font-family: "Open Sans", sans-serif;
+        }
+
+        .oswald {
+            font-family: 'Oswald', sans-serif;
+        }
+
+        .lora {
+            font-family: 'Lora', serif;
+        }
+
+        /* CTA Button Styles */
+        .cta-button-n {
+            font-family: 'Oswald', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            color: #333;
+            text-align: center;
+            text-transform: uppercase;
+            background-color: #006400;
+            position: relative;
+            display: block;
+            -webkit-box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12), 0 3px 1px -2px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12), 0 3px 1px -2px rgba(0, 0, 0, 0.2);
+            background-image: -webkit-gradient(linear, left top, left bottom, from(#f6dda1), to(#f0c14b));
+            background-image: -o-linear-gradient(top, #f6dda1, #f0c14b);
+            background-image: linear-gradient(180deg, #f6dda1, #f0c14b);
+            border: 1px solid #fff;
+            border-color: #a88734 #9c7e31 #846a29;
+            border-radius: 0.3rem;
+            text-shadow: 1px 1px 0px #F9FFAC;
+        }
+
+        .cta-button-n:link,
+        .cta-button-n:visited,
+        .cta-button-n:hover,
+        .cta-button-n:active {
+            color: #333;
+            text-decoration: none;
+        }
+
+        .cta-button-n:before {
+            content: " ";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            border-radius: 99px;
+            -webkit-transition: opacity .4s;
+            -o-transition: opacity .4s;
+            transition: opacity .4s;
+            z-index: -1;
+            background-image: -webkit-gradient(linear, left top, left bottom, from(#ffdf28), to(#ffca11));
+            background-image: -o-linear-gradient(top, #ffdf28, #ffca11);
+            background-image: linear-gradient(180deg, #ffdf28, #ffca11);
+        }
+
+        .cta-button-n:hover:before {
+            opacity: 1;
+        }
+
+        .cta-button-n .arr {
+            display: inline-block;
+            -webkit-transform: translate(0, -2px);
+            -ms-transform: translate(0, -2px);
+            transform: translate(0, -2px);
+        }
+
+        .cta-box:hover .cta-button-n:before {
+            opacity: 1;
+            -webkit-transition: opacity .4s;
+            -o-transition: opacity .4s;
+            transition: opacity .4s;
+        }
+    </style>
+
+    <section class="sm:py-12 py-6 relative text-pretty">
+        <div class="lg:max-w-6xl max-w-xl mx-auto px-4 relative">
+            <h2 class="sm:text-5xl text-4xl oswald font-black tracking-tight uppercase text-center text-gold-800">Easy
+                to use </h2>
+            <h3 class="max-w-xl mx-auto lora text-center italic sm:text-2xl text-black mb-8 px-4 py-1 text-stone-900">
+                Take two (2) capsules, once per day in the afternoon, or preferably 2-hours before bed.</h3>
+            <div class="grid md:grid-cols-3 gap-8 sm:mt-12 mt-6 text-center uppercase">
+                <div class="rounded-lg shadow-md bg-neutral-50 pt-2 px-2 border border-neutral-200">
+                    <img src="images/step1.jpg"
+                        class="rounded-lg w-full h-72 object-bottom object-cover shadow-md border-2 border-white">
+                    <div class="px-4 py-6 oswald font-bold text-gold-800">
+                        Drink With 8oz of water
+                    </div>
+                </div>
+                <div class="rounded-lg shadow-md bg-neutral-50 pt-2 px-2 border border-neutral-200">
+                    <img src="images/step2.jpg"
+                        class="rounded-lg w-full h-72 object-bottom object-cover shadow-md border-2 border-white">
+                    <div class="px-4 py-6 oswald font-bold text-gold-800">
+                        Mix In Your Favorite Smoothie
+                    </div>
+                </div>
+                <div class="rounded-lg shadow-md bg-neutral-50 pt-2 px-2 border border-neutral-200">
+                    <img src="images/step3.jpg"
+                        class="rounded-lg w-full h-72 object-bottom object-cover shadow-md border-2 border-white">
+                    <div class="px-4 py-6 oswald font-bold text-gold-800">
+                        Before Dinner or Snack
+                    </div>
+                </div>
+            </div>
+            <!-- SMALL CTA -->
+            <!--Button-->
+            <div class="max-w-xl mx-auto py-3 mt-2">
+                <a href="#snippet-section" style="text-decoration: none;">
+                    <button
+                        style="background: linear-gradient(to right, #FF8300, #FF2700); color:#ffffff; text-shadow: none;"
+                        class="cta-button-n flex justify-center items-center py-4 w-full" type="button">
+                        <div class="text-2xl sm:text-4xl">Buy Now - Save up to 50%</div>
+                    </button>
+                </a>
+            </div>
+            <div class="flex justify-center"><img src="images/credit-card-icons.png" class="max-w-80"></div>
+            <div class="text-sm text-center">Try Risk-Free with my 180-Day “Better Brain” Guarantee.</div>
+            <!-- /SMALL CTA -->
+        </div>
+    </section>
+
+</body>
+
+</html>
